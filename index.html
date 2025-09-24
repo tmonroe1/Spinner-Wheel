@@ -18,14 +18,14 @@
             min-height: 100vh;
             background: #111827;
             color: #E5E7EB;
-            overflow: hidden;
-            padding: 2rem 0;
+            overflow-x: hidden;
+            padding: 1rem 0;
         }
         .container {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2rem;
+            gap: 1rem;
             width: 100%;
             max-width: 800px;
             padding: 1rem;
@@ -43,59 +43,32 @@
             font-size: 1.5rem;
             margin-bottom: 0.5rem;
         }
-        .scoreboard #score {
-            font-size: 3rem;
-            color: #FCD34D;
-        }
         .wheel-container {
             position: relative;
             width: 300px;
             height: 300px;
-            margin: 2rem 0;
+            margin: 1rem 0;
             display: flex;
             justify-content: center;
             align-items: center;
         }
-        #wheel {
+        #wheel-svg {
             width: 100%;
             height: 100%;
-            border-radius: 50%;
-            position: relative;
             transition: transform 6s cubic-bezier(0.25, 0.1, 0.25, 1);
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
         }
-        .segment {
-            position: absolute;
-            width: 50%;
-            height: 50%;
-            transform-origin: 100% 100%;
-            top: 50%;
-            left: 50%;
-            overflow: hidden;
-            /* New CSS for segments */
-            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-        }
-        .segment-1 { background-color: #FCD34D; transform: rotate(0deg) skewY(-30deg); }
-        .segment-2 { background-color: #F87171; transform: rotate(60deg) skewY(-30deg); }
-        .segment-3 { background-color: #A7F3D0; transform: rotate(120deg) skewY(-30deg); }
-        .segment-4 { background-color: #818CF8; transform: rotate(180deg) skewY(-30deg); }
-        .segment-5 { background-color: #E5E7EB; transform: rotate(240deg) skewY(-30deg); }
-        .segment-6 { background-color: #4B5563; transform: rotate(300deg) skewY(-30deg); }
-        
-        .segment .text {
-            position: absolute;
-            top: 30%;
-            left: -50%;
-            transform: skewY(30deg) rotate(30deg);
-            white-space: nowrap;
-            color: #1F2937;
+        .segment-text {
             font-family: 'Luckiest Guy', cursive;
-            font-size: 1.5rem;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            font-size: 0.4rem; /* This value has been slightly reduced */
+            fill: #1F2937;
+            text-anchor: middle;
+            dominant-baseline: middle;
         }
         .arrow {
             position: absolute;
-            top: -20px;
+            top: 0;
             left: 50%;
             transform: translateX(-50%);
             width: 0;
@@ -105,7 +78,7 @@
             border-bottom: 20px solid #F87171;
             z-index: 10;
         }
-        #spinButton {
+        #spinButton, #resetButton {
             background-color: #2563EB;
             color: white;
             padding: 1rem 2rem;
@@ -117,7 +90,7 @@
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             transition: transform 0.2s, background-color 0.2s;
         }
-        #spinButton:hover {
+        #spinButton:hover, #resetButton:hover {
             background-color: #1D4ED8;
             transform: translateY(-2px);
         }
@@ -141,7 +114,7 @@
         }
     </style>
 </head>
-<body class="bg-gray-900 text-gray-100 min-h-screen flex items-center justify-center p-4">
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col items-center justify-center p-4">
 
     <div class="container">
         <h1 class="text-4xl sm:text-5xl font-extrabold text-center text-yellow-400 mb-4 font-['Luckiest_Guy'] tracking-wide">
@@ -169,31 +142,33 @@
         </div>
         
         <div class="wheel-container">
-            <div id="wheel">
-                <!-- Segments of the wheel -->
-                <div class="segment segment-1">
-                    <span class="text">10 Points</span>
-                </div>
-                <div class="segment segment-2">
-                    <span class="text">25 Points</span>
-                </div>
-                <div class="segment segment-3">
-                    <span class="text">50 Points</span>
-                </div>
-                <div class="segment segment-4">
-                    <span class="text">100 Points</span>
-                </div>
-                <div class="segment segment-5">
-                    <span class="text">Lose 25</span>
-                </div>
-                <div class="segment segment-6">
-                    <span class="text">Lose 50</span>
-                </div>
-            </div>
+            <svg id="wheel-svg" viewBox="0 0 100 100">
+                <!-- Segments -->
+                <g class="segments">
+                    <path d="M50 50 L50 0 A50 50 0 0 1 93.3 25.0 Z" fill="#FCD34D" />
+                    <path d="M50 50 L93.3 25.0 A50 50 0 0 1 93.3 75.0 Z" fill="#F87171" />
+                    <path d="M50 50 L93.3 75.0 A50 50 0 0 1 50 100.0 Z" fill="#A7F3D0" />
+                    <path d="M50 50 L50 100.0 A50 50 0 0 1 6.7 75.0 Z" fill="#818CF8" />
+                    <path d="M50 50 L6.7 75.0 A50 50 0 0 1 6.7 25.0 Z" fill="#E5E7EB" />
+                    <path d="M50 50 L6.7 25.0 A50 50 0 0 1 50 0 Z" fill="#4B5563" />
+                </g>
+                <!-- Text Labels -->
+                <g class="labels" transform="translate(50,50) rotate(30)">
+                    <text class="segment-text" x="35" y="0" transform="rotate(-30)">10 Points</text>
+                    <text class="segment-text" x="35" y="0" transform="rotate(30)">25 Points</text>
+                    <text class="segment-text" x="35" y="0" transform="rotate(90)">50 Points</text>
+                    <text class="segment-text" x="35" y="0" transform="rotate(150)">100 Points</text>
+                    <text class="segment-text" x="35" y="0" transform="rotate(210)">Lose 25</text>
+                    <text class="segment-text" x="35" y="0" transform="rotate(270)">Lose 50</text>
+                </g>
+            </svg>
             <div class="arrow"></div>
         </div>
 
-        <button id="spinButton" class="px-8 py-4 font-bold rounded-full shadow-lg">Spin the Wheel!</button>
+        <div class="flex flex-col sm:flex-row items-center gap-4">
+            <button id="spinButton" class="px-8 py-4 font-bold rounded-full shadow-lg">Spin the Wheel!</button>
+            <button id="resetButton" class="px-8 py-4 font-bold rounded-full shadow-lg">Reset Scores</button>
+        </div>
     </div>
 
     <!-- Message box for user notifications -->
@@ -202,100 +177,106 @@
     </div>
 
     <script>
-        const wheel = document.getElementById('wheel');
-        const spinButton = document.getElementById('spinButton');
-        const teamSelect = document.getElementById('teamSelect');
-        const teamScoresDisplay = document.getElementById('teamScores');
-        const messageBox = document.getElementById('messageBox');
-        const messageText = document.getElementById('messageText');
+        document.addEventListener('DOMContentLoaded', () => {
+            const wheelSvg = document.getElementById('wheel-svg');
+            const spinButton = document.getElementById('spinButton');
+            const resetButton = document.getElementById('resetButton');
+            const teamSelect = document.getElementById('teamSelect');
+            const teamScoresDisplay = document.getElementById('teamScores');
+            const messageBox = document.getElementById('messageBox');
+            const messageText = document.getElementById('messageText');
 
-        let isSpinning = false;
-        
-        // Use an object to store scores for each of the 7 teams
-        let teamScores = {
-            'Team 1': 0,
-            'Team 2': 0,
-            'Team 3': 0,
-            'Team 4': 0,
-            'Team 5': 0,
-            'Team 6': 0,
-            'Team 7': 0
-        };
+            let isSpinning = false;
+            
+            // Use an object to store scores for each of the 7 teams
+            let teamScores = {
+                'Team 1': 0,
+                'Team 2': 0,
+                'Team 3': 0,
+                'Team 4': 0,
+                'Team 5': 0,
+                'Team 6': 0,
+                'Team 7': 0
+            };
 
-        // Define the segments and their corresponding point values
-        const segments = [
-            { points: 10,  minDegree: 0,   maxDegree: 60 },
-            { points: 25,  minDegree: 60,  maxDegree: 120 },
-            { points: 50,  minDegree: 120, maxDegree: 180 },
-            { points: 100, minDegree: 180, maxDegree: 240 },
-            { points: -25, minDegree: 240, maxDegree: 300 },
-            { points: -50, minDegree: 300, maxDegree: 360 }
-        ];
+            // Define the segments and their corresponding point values
+            const segments = [
+                { points: 10,  minDegree: 0,   maxDegree: 60 },
+                { points: 25,  minDegree: 60,  maxDegree: 120 },
+                { points: 50,  minDegree: 120, maxDegree: 180 },
+                { points: 100, minDegree: 180, maxDegree: 240 },
+                { points: -25, minDegree: 240, maxDegree: 300 },
+                { points: -50, minDegree: 300, maxDegree: 360 }
+            ];
 
-        // Function to render the team scores on the scoreboard
-        function renderTeamScores() {
-            teamScoresDisplay.innerHTML = ''; // Clear existing scores
-            for (const [team, score] of Object.entries(teamScores)) {
-                const teamScoreDiv = document.createElement('div');
-                teamScoreDiv.className = 'text-center p-2 rounded-md bg-gray-800 shadow-md';
-                teamScoreDiv.innerHTML = `<div class="text-sm text-gray-400 font-normal">${team}</div><div class="text-xl sm:text-2xl text-yellow-400">${score}</div>`;
-                teamScoresDisplay.appendChild(teamScoreDiv);
-            }
-        }
-
-        // Call once to initialize the scoreboard display
-        renderTeamScores();
-
-        // Sound effect function
-        function playSpinSound() {
-            // No external URLs for sounds, so this part is not implemented.
-        }
-
-        function showMessage(text) {
-            messageText.textContent = text;
-            messageBox.style.display = 'block';
-            setTimeout(() => {
-                messageBox.style.display = 'none';
-            }, 3000);
-        }
-
-        spinButton.addEventListener('click', () => {
-            if (isSpinning) return;
-            isSpinning = true;
-            spinButton.disabled = true;
-
-            const selectedTeam = teamSelect.value;
-            if (!selectedTeam) {
-                showMessage("Please select a team first!");
-                isSpinning = false;
-                spinButton.disabled = false;
-                return;
-            }
-
-            const randomDegree = Math.floor(Math.random() * 360);
-            const totalRotation = 360 * 10 + randomDegree;
-
-            wheel.style.transition = 'transform 6s cubic-bezier(0.25, 0.1, 0.25, 1)';
-            wheel.style.transform = `rotate(${totalRotation}deg)`;
-            playSpinSound();
-
-            setTimeout(() => {
-                isSpinning = false;
-                spinButton.disabled = false;
-
-                const normalizedDegree = (totalRotation % 360);
-                const winningSegment = segments.find(seg => {
-                    return normalizedDegree >= seg.minDegree && normalizedDegree < seg.maxDegree;
-                });
-
-                if (winningSegment) {
-                    teamScores[selectedTeam] += winningSegment.points;
-                    renderTeamScores(); // Update the scoreboard
-                    showMessage(`${selectedTeam} won ${winningSegment.points} points!`);
+            // Function to render the team scores on the scoreboard
+            function renderTeamScores() {
+                teamScoresDisplay.innerHTML = ''; // Clear existing scores
+                for (const [team, score] of Object.entries(teamScores)) {
+                    const teamScoreDiv = document.createElement('div');
+                    teamScoreDiv.className = 'text-center p-2 rounded-md bg-gray-800 shadow-md';
+                    teamScoreDiv.innerHTML = `<div class="text-sm text-gray-400 font-normal">${team}</div><div class="text-xl sm:text-2xl text-yellow-400">${score}</div>`;
+                    teamScoresDisplay.appendChild(teamScoreDiv);
                 }
-            }, 6000);
-        });
+            }
 
+            // Call once to initialize the scoreboard display
+            renderTeamScores();
+
+            function showMessage(text) {
+                messageText.textContent = text;
+                messageBox.style.display = 'block';
+                setTimeout(() => {
+                    messageBox.style.display = 'none';
+                }, 3000);
+            }
+
+            spinButton.addEventListener('click', () => {
+                if (isSpinning) return;
+                isSpinning = true;
+                spinButton.disabled = true;
+                resetButton.disabled = true;
+
+                const selectedTeam = teamSelect.value;
+                if (!selectedTeam) {
+                    showMessage("Please select a team first!");
+                    isSpinning = false;
+                    spinButton.disabled = false;
+                    resetButton.disabled = false;
+                    return;
+                }
+
+                const randomDegree = Math.floor(Math.random() * 360);
+                const totalRotation = 360 * 10 + (360 - randomDegree) - 30; // 30 is to align with the arrow
+                
+                wheelSvg.style.transition = 'transform 6s cubic-bezier(0.25, 0.1, 0.25, 1)';
+                wheelSvg.style.transform = `rotate(${totalRotation}deg)`;
+
+                setTimeout(() => {
+                    isSpinning = false;
+                    spinButton.disabled = false;
+                    resetButton.disabled = false;
+
+                    const winningSegment = segments.find(seg => {
+                        return randomDegree >= seg.minDegree && randomDegree < seg.maxDegree;
+                    });
+
+                    if (winningSegment) {
+                        teamScores[selectedTeam] += winningSegment.points;
+                        renderTeamScores(); // Update the scoreboard
+                        showMessage(`${selectedTeam} won ${winningSegment.points} points!`);
+                    }
+                }, 6000);
+            });
+
+            resetButton.addEventListener('click', () => {
+                for (const team in teamScores) {
+                    teamScores[team] = 0;
+                }
+                renderTeamScores(); // Update the display
+                showMessage("All scores have been reset!");
+            });
+        });
     </script>
 </body>
 </html>
